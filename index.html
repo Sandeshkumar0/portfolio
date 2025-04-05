@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandesh Kumar | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script defer src="js/main.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: #ffd700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: #1e1e1e;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      animation: slideDown 0.5s ease-in-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      font-weight: 500;
+    }
+
+    .btn {
+      background: #ffd700;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      color: black;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 3rem;
+      background: linear-gradient(to bottom, #1e1e1e, #121212);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text {
+      max-width: 600px;
+      animation: slideRight 1s ease-in-out;
+    }
+
+    @keyframes slideRight {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-img img {
+      width: 280px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    section {
+      padding: 3rem;
+    }
+
+    h2 {
+      border-bottom: 2px solid #ffd700;
+      display: inline-block;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .project-card {
+      background: #1e1e1e;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .project-card img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #1e1e1e;
+      color: #aaa;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Sandesh Kumar</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="assets/Sandesh resume.pdf" target="_blank" class="btn">Resume</a></li>
+      </ul>
+      <div class="theme-toggle" id="themeToggle">🌓</div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Welcome.</h1>
+      <p>Hi, I'm <strong>Sandesh Kumar</strong><br><span id="typed"></span></p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+    <div class="hero-img">
+      <img src="images/sandesh.jpg" alt="Sandesh Kumar">
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>I am a Computer Science student with a passion for web development, research, and leadership. As an active contributor in various technical societies, I enjoy building creative solutions, writing impactful research, and leading marketing campaigns that leave a lasting impression.</p>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <img src="images/login.jpg" alt="Project 1">
+      <h3>Login/Signup Page</h3>
+      <p>A secure Login/Signup system using JWT for authentication and bcrypt for password hashing. Ensures safe user login and protected access.<br><strong>Tech Used:</strong> HTML, CSS, JS, Node.js, Express.js, JWT, bcrypt</p>
+      <a href="https://github.com/Sandeshkumar0/login_feature" class="btn project-link">GitHub</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:sandeshkr07@gmail.com">sandeshkr07@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/Sandeshkumar0" target="_blank">@Sandeshkumar0</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/sandesh-kumar-b425922ab/" target="_blank">/in/sandesh-kumar-b425922ab</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sandesh Kumar. All rights reserved.</p>
+  </footer>
+</body>
+</html>
